@@ -1,0 +1,100 @@
+/* @MX:NOTE: Base styles define document defaults without bypassing design tokens. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	min-block-size: 100%;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	line-height: var(--line-normal);
+	text-rendering: optimizelegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	min-block-size: 100%;
+	margin: var(--space-0);
+	background:
+		linear-gradient(
+			90deg,
+			var(--color-clear) calc(100% - var(--border-thin)),
+			var(--color-grid) 100%
+		)
+		var(--space-0) var(--space-0) / var(--grid-page) var(--grid-page),
+		linear-gradient(
+			0deg,
+			var(--color-clear) calc(100% - var(--border-thin)),
+			var(--color-grid) 100%
+		)
+		var(--space-0) var(--space-0) / var(--grid-page) var(--grid-page),
+		var(--color-paper);
+	color: var(--color-ink);
+	font-size: var(--text-base);
+}
+
+button,
+select,
+input,
+output {
+	font: inherit;
+}
+
+button,
+select,
+input[type="range"] {
+	color: inherit;
+}
+
+button,
+select {
+	min-block-size: var(--control-min-block);
+	border: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-2);
+	background: var(--color-paper-raised);
+}
+
+button {
+	cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+	outline: var(--border-heavy) solid var(--color-focus);
+	outline-offset: var(--space-1);
+}
+
+p,
+h1,
+h2,
+h3 {
+	margin-block: var(--space-0);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 800;
+	letter-spacing: 0;
+	text-shadow: none;
+}
+
+ul {
+	margin: var(--space-0);
+	padding: var(--space-0);
+	list-style: none;
+}
+
+p {
+	color: var(--color-ink-soft);
+}
+
+::selection {
+	background: var(--color-accent);
+	color: var(--color-ink);
+}

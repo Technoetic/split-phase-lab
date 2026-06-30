@@ -1,0 +1,93 @@
+:root {
+	/* @MX:NOTE Palette translates Awwwards evidence into a restrained lab board: ink, paper, one lime handoff accent, and role colors. */
+	--color-ink: #111312;
+	--color-ink-soft: #353936;
+	--color-ink-muted: #6c716c;
+	--color-paper: #fbfaf4;
+	--color-paper-raised: #fff;
+	--color-paper-warm: #f3eddf;
+	--color-grid: #d8d4c8;
+	--color-grid-strong: #aaa592;
+	--color-accent: #b9ff4a;
+	--color-accent-strong: #86c91d;
+	--color-prepare: #1f6feb;
+	--color-bundle: #e45b24;
+	--color-apply: #0f8f73;
+	--color-warning: #d84a3a;
+	--color-shadow: rgb(17 19 18 / 14%);
+	--color-shadow-strong: rgb(17 19 18 / 24%);
+	--color-focus: rgb(31 111 235 / 36%);
+	--color-clear: transparent;
+	--font-sans:
+		"Aptos", "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+		sans-serif;
+	--font-display:
+		"Aptos Display", "Aptos", "Segoe UI", "Noto Sans KR", sans-serif;
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-md: 1.125rem;
+	--text-lg: 1.5rem;
+	--text-xl: 2.25rem;
+	--text-xxl: 4rem;
+	--line-tight: 1.05;
+	--line-normal: 1.45;
+	--line-loose: 1.65;
+	--space-0: 0;
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 16px;
+	--space-4: 24px;
+	--space-5: 32px;
+	--space-6: 48px;
+	--space-7: 64px;
+	--radius-0: 0;
+	--radius-1: 4px;
+	--radius-2: 8px;
+	--radius-3: 12px;
+	--radius-4: 16px;
+	--border-thin: 1px;
+	--border-medium: 2px;
+	--border-heavy: 3px;
+	--shadow-panel: 0 16px 48px var(--color-shadow);
+	--shadow-token: 0 8px 0 var(--color-ink);
+	--shadow-token-active: 0 4px 0 var(--color-ink);
+	--shadow-token-mobile: 0 6px 0 var(--color-ink);
+	--duration-fast: 150ms;
+	--duration-snap: 260ms;
+	--duration-handoff: 560ms;
+	--duration-settle: 360ms;
+	--ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ease-snap: cubic-bezier(0.18, 0.9, 0.22, 1.18);
+	--stage-max: 1120px;
+	--stage-tablet-max: 920px;
+	--stage-side-min: 280px;
+	--stage-center-min: 360px;
+	--stage-columns: minmax(var(--stage-side-min), 1fr)
+		minmax(var(--stage-center-min), 1.2fr) minmax(var(--stage-side-min), 1fr);
+	--stage-tablet-columns: repeat(2, minmax(var(--space-0), 1fr));
+	--stage-mobile-columns: 1fr;
+	--grid-page: 80px;
+	--grid-lane: 48px;
+	--control-min-block: 48px;
+	--lane-min-block: 520px;
+	--lane-tablet-min-block: 420px;
+	--lane-result-tablet-min-block: 360px;
+	--token-min-block: 72px;
+	--token-mobile-min-block: 64px;
+	--token-icon: 40px;
+	--bundle-min-block: 184px;
+	--bundle-mobile-min-block: 144px;
+	--output-min-block: 120px;
+	--mobile-control-min-inline: 144px;
+	--opacity-lane-grid: 0.55;
+	--opacity-result-grid: 0.16;
+}
+
+@media (width <= 767px) {
+	:root {
+		--text-xl: 1.875rem;
+		--text-xxl: 2.75rem;
+		--space-6: 40px;
+	}
+}

@@ -1,0 +1,3 @@
+@import url("../styles/tokens.css");
+
+/* @MX:NOTE Design tokens remain canonical in src/styles/tokens.css; this file is a bundler-facing bridge only. */

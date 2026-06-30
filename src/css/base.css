@@ -1,0 +1,3 @@
+@import url("../styles/base.css");
+
+/* @MX:NOTE Base styling remains split from layout/components to keep CSS context small. */

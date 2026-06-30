@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+test-results/
+report/
+.lighthouseci/
+
+# Local agent / harness artifacts
+.claude/
+.mcp.json
+AGENTS.md
+CLAUDE.md
+codex_프롬프트.md
+step_archive/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

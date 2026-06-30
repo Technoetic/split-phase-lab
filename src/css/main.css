@@ -1,0 +1,7 @@
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components.css");
+@import url("./motion.css");
+
+/* @MX:NOTE Step042 compatibility entry keeps src/css available for the legacy HTML bundler while delegating token values to src/styles/tokens.css. */

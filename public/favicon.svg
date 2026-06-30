@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Split Phase Lab">
+	<!-- @MX:NOTE Step072 adds a local favicon so Lighthouse no longer falls back to a missing /favicon.ico. -->
+	<rect width="64" height="64" rx="12" fill="black" />
+	<path d="M16 18h18v10H16zM30 36h18v10H30z" fill="white" />
+	<path d="M20 32h24" stroke="white" stroke-width="6" stroke-linecap="round" />
+</svg>

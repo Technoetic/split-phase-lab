@@ -1,0 +1,409 @@
+.mission-controls button,
+.mission-tab,
+.drawer-actions button,
+.progress-rail button,
+.destination-controls button,
+.decision-controls button,
+.placement-controls button,
+.handoff-host button,
+.phase-lane [data-action="handoff"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	padding-block: var(--space-0);
+	padding-inline: var(--space-3);
+	font-weight: 800;
+}
+
+.mission-controls button::before,
+.mission-tab::before {
+	content: "";
+	inline-size: var(--space-2);
+	block-size: var(--space-2);
+	border-radius: var(--radius-4);
+	background: currentcolor;
+}
+
+.mission-tab {
+	flex: 1 1 var(--mobile-control-min-inline);
+	border-color: var(--color-grid-strong);
+	color: var(--color-ink-muted);
+}
+
+.mission-tab.is-active {
+	border-color: var(--color-ink);
+	background: var(--color-accent);
+	color: var(--color-ink);
+}
+
+.progress-rail {
+	align-content: start;
+}
+
+.progress-rail span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: var(--control-min-block);
+	border: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-4);
+	background: var(--color-paper-raised);
+	color: var(--color-ink);
+	padding-inline: var(--space-3);
+	font-size: var(--text-sm);
+	font-weight: 800;
+}
+
+.progress-rail button {
+	border-color: var(--color-ink);
+	background: var(--color-ink);
+	color: var(--color-paper-raised);
+}
+
+.token-list {
+	display: grid;
+	gap: var(--space-3);
+	margin: var(--space-0);
+	margin-block-start: var(--space-2);
+	padding: var(--space-0);
+	list-style: none;
+}
+
+.token-list-item {
+	display: block;
+	min-inline-size: var(--space-0);
+}
+
+.token-list-empty {
+	margin-block-start: var(--space-2);
+	color: var(--color-ink-soft);
+	font-weight: 800;
+}
+
+.work-token {
+	/* @MX:NOTE Tokens use object-like layers from the research, while remaining real buttons for the required interaction. */
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--token-icon) minmax(var(--space-0), 1fr);
+	gap: var(--space-3);
+	align-items: center;
+	inline-size: 100%;
+	min-block-size: var(--token-min-block);
+	padding: var(--space-3);
+	background: var(--color-paper-raised);
+	box-shadow: var(--shadow-token);
+	text-align: start;
+}
+
+.work-token::before {
+	content: "";
+	inline-size: var(--token-icon);
+	block-size: var(--token-icon);
+	border: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-4);
+	background: var(--color-prepare);
+}
+
+.work-token > span[aria-hidden="true"] {
+	display: none;
+}
+
+.work-token > span:not([aria-hidden]) {
+	min-inline-size: var(--space-0);
+	font-weight: 800;
+	line-height: var(--line-normal);
+	overflow-wrap: normal;
+	word-break: keep-all;
+}
+
+.token-list-item:nth-child(2) > .work-token::before {
+	border-radius: var(--radius-1);
+	background: var(--color-bundle);
+}
+
+.token-list-item:nth-child(3) > .work-token::before {
+	border-radius: var(--radius-0);
+	background: var(--color-apply);
+}
+
+.work-token.is-selected {
+	background: var(--color-accent);
+}
+
+.destination-controls,
+.decision-controls,
+.placement-controls,
+.drawer-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(var(--space-0), 1fr));
+	gap: var(--space-2);
+}
+
+.placement-controls {
+	grid-template-columns: 1fr;
+	border-block: var(--border-medium) solid var(--color-ink);
+	padding-block: var(--space-3);
+}
+
+.decision-controls {
+	margin-block-start: var(--space-2);
+}
+
+.confirm-control {
+	background: var(--color-ink);
+	color: var(--color-paper-raised);
+}
+
+.undo-control {
+	background: var(--color-paper);
+	color: var(--color-ink-soft);
+}
+
+.placement-controls label,
+.phase-lane label,
+.bundle-object label {
+	color: var(--color-ink-muted);
+	font-size: var(--text-xs);
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+.placement-controls select,
+.bundle-object input[type="text"] {
+	inline-size: 100%;
+	padding-inline: var(--space-3);
+	background: var(--color-paper-raised);
+}
+
+.placement-controls button {
+	margin-block-start: var(--space-2);
+	background: var(--color-ink);
+	color: var(--color-paper-raised);
+}
+
+.bundle-board,
+.placed-group,
+.bundle-object,
+.result-preview {
+	border: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-2);
+	background: var(--color-paper-raised);
+	padding: var(--space-3);
+}
+
+.bundle-board {
+	display: grid;
+	place-items: center;
+	min-block-size: var(--bundle-min-block);
+	border-style: dashed;
+	border-width: var(--border-heavy);
+	border-color: var(--color-bundle);
+	padding: var(--space-4);
+	text-align: center;
+}
+
+.placed-group {
+	border-inline: var(--border-thin) solid var(--color-grid);
+	border-block: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-0);
+	background: var(--color-clear);
+	min-block-size: var(--output-min-block);
+}
+
+.bundle-board p {
+	max-inline-size: 24ch;
+	color: var(--color-ink-soft);
+	font-weight: 800;
+}
+
+.drop-zone-host,
+.bundle-object,
+.mobile-handoff-host,
+.result-preview-host {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.mobile-handoff-host {
+	display: none;
+}
+
+.placed-group h3,
+.result-preview h3 {
+	font-size: var(--text-lg);
+}
+
+.empty-slot {
+	border: var(--border-medium) dashed var(--color-grid-strong);
+	border-radius: var(--radius-2);
+	padding: var(--space-3);
+}
+
+.bundle-object {
+	border-width: var(--border-heavy);
+	border-color: var(--color-bundle);
+}
+
+.bundle-object.is-ready {
+	border-color: var(--color-apply);
+	box-shadow: var(--shadow-panel);
+}
+
+.bundle-object label {
+	display: grid;
+	gap: var(--space-2);
+}
+
+input[type="range"] {
+	inline-size: 100%;
+	accent-color: var(--color-accent);
+}
+
+.handoff-rail {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	gap: var(--space-2);
+	align-items: center;
+	border: var(--border-medium) solid var(--color-paper-raised);
+	border-radius: var(--radius-4);
+	padding: var(--space-2);
+	color: var(--color-paper-raised);
+	font-weight: 800;
+	text-align: center;
+}
+
+.handoff-host button,
+.phase-lane [data-action="handoff"] {
+	inline-size: 100%;
+	border-color: var(--color-paper-raised);
+	background: var(--color-accent);
+	color: var(--color-ink);
+}
+
+.handoff-host button:disabled,
+.phase-lane [data-action="handoff"]:disabled {
+	border-color: var(--color-grid-strong);
+	background: var(--color-ink-soft);
+	color: var(--color-paper);
+	cursor: not-allowed;
+	opacity: 0.72;
+}
+
+.mission-controls button:first-child {
+	background: var(--color-accent);
+}
+
+output,
+.result-preview {
+	display: block;
+	min-block-size: var(--output-min-block);
+	border: var(--border-medium) solid var(--color-paper-raised);
+	background: var(--color-ink-soft);
+	padding: var(--space-3);
+	color: var(--color-paper);
+	font-weight: 700;
+}
+
+.result-preview.is-settled {
+	border-color: var(--color-accent);
+}
+
+.drawer-host {
+	display: grid;
+	gap: var(--space-2);
+	border: var(--border-medium) solid var(--color-ink);
+	border-radius: var(--radius-2);
+	background: var(--color-paper-raised);
+	padding: var(--space-3);
+}
+
+.feedback-line {
+	color: var(--color-ink-soft);
+	font-weight: 800;
+}
+
+.hint-panel,
+.glossary-list {
+	border-block-start: var(--border-medium) solid var(--color-grid);
+	padding-block-start: var(--space-3);
+}
+
+.glossary-list {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.glossary-list dt {
+	font-weight: 800;
+}
+
+.glossary-list dd {
+	margin: var(--space-0);
+	color: var(--color-ink-soft);
+}
+
+@media (width >= 768px) {
+	.destination-controls {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (768px <= width <= 1199px) {
+	.handoff-host,
+	.result-preview-host {
+		align-self: stretch;
+	}
+}
+
+@media (width <= 767px) {
+	.token-list {
+		gap: var(--space-2);
+	}
+
+	.work-token {
+		min-block-size: var(--token-mobile-min-block);
+		box-shadow: var(--shadow-token-mobile);
+	}
+
+	.bundle-board {
+		min-block-size: var(--bundle-mobile-min-block);
+		padding: var(--space-3);
+	}
+
+	.destination-controls,
+	.decision-controls,
+	.drawer-actions {
+		grid-template-columns: 1fr;
+	}
+
+	.progress-rail span,
+	.progress-rail button {
+		inline-size: 100%;
+	}
+
+	.mobile-handoff-host {
+		display: grid;
+	}
+
+	.mobile-handoff-host .handoff-rail {
+		background: var(--color-ink);
+	}
+
+	.lane-result .handoff-host {
+		display: none;
+	}
+
+	.split-lab[data-phase="result"] .lane-result .handoff-host {
+		display: grid;
+	}
+
+	.split-lab[data-phase="result"] .lane-result .handoff-host button {
+		display: none;
+	}
+
+	.mission-tab {
+		min-inline-size: var(--space-0);
+		padding-inline: var(--space-2);
+	}
+}

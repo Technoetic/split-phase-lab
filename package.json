@@ -1,0 +1,30 @@
+{
+	"type": "module",
+	"scripts": {
+		"dev": "vite --host 0.0.0.0",
+		"build": "vite build",
+		"preview": "vite preview --host 0.0.0.0",
+		"serve:dist": "vite preview --host 0.0.0.0",
+		"monitor": "node scripts/monitor-production.mjs",
+		"test": "vitest",
+		"lint": "biome check index.html vite.config.js package.json .stylelintrc.json src && stylelint --allow-empty-input \"src/**/*.css\"",
+		"format": "biome format --write index.html vite.config.js package.json .stylelintrc.json src"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.12.1",
+		"@biomejs/biome": "2.5.1",
+		"@lhci/cli": "^0.15.1",
+		"@vitest/coverage-v8": "^4.1.9",
+		"c8": "^11.0.0",
+		"jscpd": "^5.0.11",
+		"knip": "^6.23.0",
+		"madge": "^8.0.0",
+		"playwright": "^1.61.1",
+		"rollup-plugin-visualizer": "^7.0.1",
+		"stylelint": "^17.14.0",
+		"stylelint-config-standard": "^40.0.0",
+		"typescript": "^5.9.3",
+		"vite": "^8.1.0",
+		"vitest": "^4.1.9"
+	}
+}

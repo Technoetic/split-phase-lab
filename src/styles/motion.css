@@ -1,0 +1,77 @@
+/* @MX:NOTE: Motion styles keep tactile feedback tokenized and reduced-motion aware. */
+@keyframes lab-arrive {
+	from {
+		opacity: 0;
+		transform: translateY(var(--space-3));
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes handoff-pulse {
+	0% {
+		box-shadow: 0 0 0 0 var(--color-accent);
+	}
+
+	70% {
+		box-shadow: 0 0 0 var(--space-3) transparent;
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 transparent;
+	}
+}
+
+.progress-rail,
+.phase-lane {
+	animation: lab-arrive var(--duration-settle) var(--ease-standard) both;
+}
+
+.phase-lane:nth-child(2) {
+	animation-delay: var(--duration-fast);
+}
+
+.phase-lane:nth-child(3) {
+	animation-delay: var(--duration-snap);
+}
+
+button,
+select,
+.bundle-board,
+output {
+	transition:
+		transform var(--duration-fast) var(--ease-standard),
+		box-shadow var(--duration-fast) var(--ease-standard),
+		border-color var(--duration-fast) var(--ease-standard),
+		background-color var(--duration-fast) var(--ease-standard);
+}
+
+button:hover {
+	transform: translateY(-2px);
+}
+
+button:active {
+	transform: translateY(2px);
+}
+
+.work-token:active {
+	box-shadow: var(--shadow-token-active);
+}
+
+.phase-lane [data-action="handoff"]:hover {
+	animation: handoff-pulse var(--duration-handoff) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms;
+		animation-iteration-count: 1;
+		scroll-behavior: auto;
+		transition-duration: 1ms;
+	}
+}
